@@ -93,52 +93,73 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);trans
 .content::-webkit-scrollbar{width:3px;}
 .content::-webkit-scrollbar-thumb{background:var(--bg4);border-radius:10px;}
 
-.at-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: var(--bg); z-index: 9999; display: none; align-items: flex-start; justify-content: center; padding: 20px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
-.atcard { background: transparent; border: none; padding: 0; position: relative; display: flex; flex-direction: column; align-items: center; width: 100%; max-width: 360px; margin: auto 0; }
-.at-secondary-ctrls{display:flex;justify-content:space-between;align-items:center;width:100%;margin-bottom:24px;}
+/* ===== TIMER VIEW ===== */
+.at-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: var(--bg); z-index: 9999; display: none; align-items: flex-start; justify-content: center; padding: 18px 20px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+.atcard { background: transparent; border: none; padding: 0; position: relative; display: flex; flex-direction: column; align-items: center; width: 100%; max-width: 380px; margin: auto 0; }
+.at-secondary-ctrls{display:flex;justify-content:space-between;align-items:center;width:100%;margin-bottom:14px;}
 .at-sec-left{display:flex;gap:6px;}
-.sec-btn{width:40px;height:40px;border-radius:12px;background:var(--bg2);border:1px solid var(--border);color:var(--text3);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .18s;}
+.sec-btn{width:38px;height:38px;border-radius:11px;background:var(--bg2);border:1px solid var(--border);color:var(--text3);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .18s;}
 .sec-btn:hover{background:var(--bg3);color:var(--text);border-color:var(--text3);}
 .sec-btn.del:hover{background:var(--rbg);color:var(--red);border-color:var(--red);}
 
-.at-info-center{text-align:center;margin-bottom:40px;width:100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;}
-.at-name{font-size:26px;font-weight:700;color:var(--text);word-break:break-word;line-height:1.2;}
+.at-info-center{text-align:center;margin-bottom:18px;width:100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;}
+.at-name{font-size:18px;font-weight:700;color:var(--text);word-break:break-word;line-height:1.3;}
 
-.ring-wrap{position:relative;width:240px;height:240px;margin-bottom:48px;flex-shrink:0;}
-.rsvg{width:240px;height:240px;transform:rotate(-90deg);}
+.ring-wrap{position:relative;width:206px;height:206px;margin-bottom:22px;flex-shrink:0;}
+.rsvg{width:206px;height:206px;transform:rotate(-90deg);}
 .rbg{fill:none;stroke:var(--bg3);stroke-width:12;transition:stroke .3s;}
 .rbg.overdue-track{stroke:rgba(239,68,68,0.18);}
 .rfg{fill:none;stroke:url(#timerGradient);stroke-width:12;stroke-linecap:round;transition:stroke-dashoffset 1s linear,stroke .3s;}
-.rtime{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:52px;font-weight:700;letter-spacing:-1px;font-variant-numeric:tabular-nums;color:var(--text);transition:color .2s;}
+.rtime{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:44px;font-weight:700;letter-spacing:-1px;font-variant-numeric:tabular-nums;color:var(--text);transition:color .2s;}
 .rtime.overdue{color:var(--red);}
-.over-sub{position:absolute;top:68%;left:50%;transform:translateX(-50%);font-size:11px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;color:var(--red);background:var(--rbg);padding:3px 9px;border-radius:8px;display:none;white-space:nowrap;}
+.over-sub{position:absolute;top:69%;left:50%;transform:translateX(-50%);font-size:10px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;color:var(--red);background:var(--rbg);padding:3px 8px;border-radius:8px;display:none;white-space:nowrap;}
 .over-sub.show{display:block;}
 
-.at-primary-ctrls{display:flex;gap:36px;justify-content:center;align-items:flex-start;width:100%;margin-bottom:24px;flex-shrink:0;}
-.ctrl-wrap{display:flex;flex-direction:column;align-items:center;gap:12px;}
-.pbtn{width:64px;height:64px;border-radius:50%;background:var(--bg3);color:var(--text);border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s;}
+.at-primary-ctrls{display:flex;gap:28px;justify-content:center;align-items:flex-start;width:100%;margin-bottom:18px;flex-shrink:0;}
+.ctrl-wrap{display:flex;flex-direction:column;align-items:center;gap:6px;}
+.pbtn{width:48px;height:48px;border-radius:50%;background:var(--bg3);color:var(--text);border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s;}
 .pbtn:active{transform:scale(.92);}
 .pbtn:hover{background:var(--bg4);}
-.ctrl-lbl{font-size:13px;font-weight:600;color:var(--text2);}
+.ctrl-lbl{font-size:11.5px;font-weight:600;color:var(--text2);}
 
-.chips{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:6px;flex-shrink:0;}
-.chip{padding:12px 20px;border-radius:16px;border:1px solid var(--border);background:var(--bg2);color:var(--text);font-family:'Inter',sans-serif;font-size:14px;font-weight:600;cursor:pointer;transition:all .18s;box-shadow:var(--shadow2);}
-.chip:hover{border-color:var(--accent);background:var(--bg3);}
-.chip:active{transform:scale(0.95);}
-
-.at-subs { width:100%; display:flex; flex-direction:column; gap:6px; margin-top:20px; max-height:156px; overflow-y:auto; flex-shrink:1; min-height:0; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
+/* Timer Subtasks: tall, full wrapping text, expandable, swipeable */
+.at-subs { width:100%; display:flex; flex-direction:column; gap:8px; margin-top:4px; max-height:300px; overflow-y:auto; flex-shrink:1; min-height:0; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
 .at-subs::-webkit-scrollbar { display:none; }
 .at-subs:empty { display:none; }
-.at-sub { display:flex; align-items:center; gap:10px; padding:11px 14px; border-radius:12px; background:var(--bg2); border:1px solid transparent; font-size:13px; color:var(--text2); cursor:pointer; transition:all .18s; flex-shrink:0; position:relative; overflow:hidden; }
+
+.at-sub-wrap { position:relative; border-radius:14px; background:var(--bg3); overflow:hidden; flex-shrink:0; }
+.at-sub-bg { position:absolute; top:0; bottom:0; width:100%; display:flex; align-items:center; padding:0 18px; color:#fff; opacity:0; z-index:0; pointer-events:none; }
+.at-sub-bg-left { left:0; background:var(--green); justify-content:flex-start; }
+.at-sub-bg-right { right:0; background:var(--red); justify-content:flex-end; }
+
+.at-sub { display:flex; flex-direction:column; padding:12px 14px; border-radius:14px; background:var(--bg2); border:1px solid var(--border); font-size:13.5px; color:var(--text2); cursor:pointer; transition:border-color .18s, background .18s; position:relative; overflow:hidden; z-index:1; touch-action:pan-y; user-select:none; }
 .at-sub:hover { background:var(--bg3); }
 .at-sub.active { background:var(--glow); border-color:var(--accent); color:var(--text); font-weight:600; }
-.at-sub.done { opacity:.45; }
+.at-sub.done { opacity:.58; }
 .at-sub.done .at-sub-name { text-decoration:line-through; }
-.at-sub-name { flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; position:relative; z-index:1; }
-.at-sub-time { font-variant-numeric:tabular-nums; font-weight:600; font-size:12px; color:var(--text3); flex-shrink:0; position:relative; z-index:1; }
+
+.at-sub-fill { position:absolute; left:0; top:0; bottom:0; width:0%; background:var(--accent); opacity:.16; z-index:0; transition:width .5s linear; pointer-events:none; }
+.at-sub.done .at-sub-fill { background:var(--green); opacity:.2; }
+
+.at-sub-main { display:flex; align-items:flex-start; gap:10px; position:relative; z-index:1; width:100%; }
+.at-sub-check { width:18px; height:18px; border-radius:50%; border:1.8px solid var(--text3); display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:2px; transition:all .18s; }
+.at-sub.done .at-sub-check { background:var(--green); border-color:var(--green); color:#fff; }
+.at-sub.active .at-sub-check { border-color:var(--accent); }
+.at-sub-name { flex:1; white-space:normal; word-break:break-word; line-height:1.45; min-width:0; }
+.at-sub-time { font-variant-numeric:tabular-nums; font-weight:600; font-size:12px; color:var(--text3); flex-shrink:0; margin-top:2px; }
 .at-sub.active .at-sub-time { color:var(--accent); }
-.at-sub-fill { position:absolute; left:0; top:0; bottom:0; width:0%; background:var(--accent); opacity:.18; z-index:0; transition:width .5s linear; }
-.at-sub.done .at-sub-fill { background:var(--green); opacity:.22; }
+.at-sub-chev { color:var(--text3); flex-shrink:0; margin-top:3px; transition:transform .2s; }
+.at-sub.expanded .at-sub-chev { transform:rotate(180deg); color:var(--text); }
+
+.at-sub-details { display:none; flex-direction:column; gap:10px; margin-top:10px; padding-top:10px; border-top:1px solid var(--border); position:relative; z-index:1; }
+.at-sub.expanded .at-sub-details { display:flex; }
+.at-sub-desc { font-size:12.5px; color:var(--text2); line-height:1.5; white-space:pre-wrap; word-break:break-word; font-weight:400; }
+.at-sub-actions { display:flex; gap:6px; flex-wrap:wrap; }
+.at-sub-act { display:inline-flex; align-items:center; gap:5px; padding:6px 10px; border-radius:9px; border:1px solid var(--border); background:var(--bg3); color:var(--text2); font-family:'Inter',sans-serif; font-size:12px; font-weight:600; cursor:pointer; transition:all .15s; }
+.at-sub-act:hover { background:var(--bg4); color:var(--text); }
+.at-sub-act.done-act { color:var(--green); border-color:rgba(34,197,94,0.3); background:var(--gbg); }
+.at-sub-act.jump-act { color:var(--accent); border-color:rgba(139,92,246,0.35); background:var(--glow); }
+.at-sub-act.del-act { color:var(--red); border-color:rgba(239,68,68,0.3); background:var(--rbg); margin-left:auto; }
 
 .p-pill { font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 8px; text-transform: uppercase; letter-spacing: 0.5px; }
 .p-pill.critical { background: var(--rbg); color: var(--red); }
@@ -146,7 +167,13 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);trans
 .p-pill.medium { background: var(--gbg); color: var(--green); }
 .p-pill.low { background: var(--bbg); color: var(--blue); }
 
-.mini-timer { background: var(--bg2); border: 1px solid transparent; border-radius: 20px; padding: 18px 20px; margin-bottom: 20px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; transition: all .2s; box-shadow: var(--shadow2); }
+/* Swipeable Mini Timer on Home Page */
+.mt-wrap { position: relative; margin-bottom: 20px; border-radius: 20px; background: var(--bg3); overflow: hidden; }
+.mt-bg { position: absolute; top: 0; bottom: 0; width: 100%; display: flex; align-items: center; gap: 8px; padding: 0 22px; color: #fff; font-size: 13px; font-weight: 700; opacity: 0; z-index: 0; pointer-events: none; background: var(--accent); }
+.mt-bg-left { left: 0; justify-content: flex-start; }
+.mt-bg-right { right: 0; justify-content: flex-end; }
+
+.mini-timer { background: var(--bg2); border: 1px solid transparent; border-radius: 20px; padding: 18px 20px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; transition: background .2s, border-color .2s; box-shadow: var(--shadow2); position: relative; z-index: 1; touch-action: pan-y; user-select: none; }
 .mini-timer:hover { background: var(--bg3); }
 .mini-timer.overdue { border-color: var(--red); background: var(--rbg); }
 .mt-info { display: flex; align-items: center; gap: 14px; flex: 1; min-width: 0; }
@@ -293,10 +320,6 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);trans
 .auth-btns { display: flex; gap: 8px; }
 .btn-primary { flex: 1; padding: 12px; border-radius: 12px; border: none; background: var(--accent); color: #fff; font-weight: 600; cursor: pointer; transition: opacity 0.2s; }
 .btn-primary:active { opacity: 0.8; }
-.btn-secondary { flex: 1; padding: 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg3); color: var(--text); font-weight: 600; cursor: pointer; transition: background 0.2s; }
-.btn-secondary:hover { background: var(--bg4); }
-.auth-divider { text-align: center; color: var(--text3); font-size: 12px; margin: 12px 0; display: flex; align-items: center; }
-.auth-divider::before, .auth-divider::after { content: ""; flex: 1; height: 1px; background: var(--border); margin: 0 10px; }
 
 .mscrim{position:fixed;inset:0;background:var(--scrim);z-index:10000;display:none;align-items:flex-start; justify-content:center;backdrop-filter:blur(8px);padding:20px;}
 .mscrim.open{display:flex;}
@@ -304,7 +327,7 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);trans
 @keyframes sdown{from{transform:translateY(-100%);opacity:0;}to{transform:translateY(0);opacity:1;}}
 .mtitle{font-size:20px;font-weight:700;margin-bottom:24px;}
 
-/* ===== REDESIGNED TASK MODAL ===== */
+/* ===== TASK MODAL ===== */
 .modal.modal-task {
   padding: 0;
   display: flex;
@@ -313,16 +336,16 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);trans
   overflow: hidden;
 }
 .modal.modal-task .modal-head {
-  padding: 20px 22px 14px;
+  padding: 18px 22px 12px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
   flex-shrink: 0;
 }
-.modal.modal-task .modal-head .mtitle { margin-bottom: 0; }
+.modal.modal-task .modal-head .mtitle { margin-bottom: 0; font-size: 18px; }
 .modal-x {
-  width: 36px; height: 36px;
+  width: 34px; height: 34px;
   border-radius: 10px;
   border: none;
   background: transparent;
@@ -336,7 +359,7 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);trans
 .modal-x:active { transform: scale(.92); }
 
 .modal.modal-task .modal-body {
-  padding: 4px 22px 0;
+  padding: 4px 22px 12px;
   overflow-y: auto;
   flex: 1;
   min-height: 0;
@@ -346,7 +369,7 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);trans
 .modal.modal-task .modal-body::-webkit-scrollbar-thumb { background: var(--bg4); border-radius: 10px; }
 
 .modal.modal-task .modal-foot {
-  padding: 16px 22px 22px;
+  padding: 14px 22px 20px;
   display: flex;
   gap: 10px;
   flex-shrink: 0;
@@ -354,17 +377,16 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);trans
   background: var(--bg2);
 }
 
-/* Name section */
-.name-section { padding-top: 4px; margin-bottom: 22px; }
+.name-section { padding-top: 2px; margin-bottom: 18px; }
 .task-name-input {
   width: 100%;
-  padding: 10px 0 12px;
+  padding: 8px 0 10px;
   background: transparent;
   border: none;
   border-bottom: 1.5px solid var(--border2);
   color: var(--text);
   font-family: 'Inter', sans-serif;
-  font-size: 21px;
+  font-size: 19px;
   font-weight: 700;
   letter-spacing: -0.3px;
   outline: none;
@@ -377,61 +399,56 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);trans
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  margin-top: 12px;
-  padding: 6px 11px;
+  margin-top: 10px;
+  padding: 5px 10px;
   border-radius: 9px;
   border: 1px dashed var(--border2);
   background: transparent;
   color: var(--text3);
   font-family: 'Inter', sans-serif;
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 600;
   cursor: pointer;
   transition: all .2s;
 }
-.desc-toggle:hover {
-  color: var(--accent);
-  border-color: var(--accent);
-  background: var(--glow);
-}
+.desc-toggle:hover { color: var(--accent); border-color: var(--accent); background: var(--glow); }
 .desc-field {
   width: 100%;
-  margin-top: 12px;
-  padding: 12px 14px;
+  margin-top: 10px;
+  padding: 10px 12px;
   border-radius: 12px;
   border: 1px solid var(--border);
   background: var(--bg3);
   color: var(--text);
   font-family: 'Inter', sans-serif;
-  font-size: 14px;
+  font-size: 13.5px;
   line-height: 1.5;
   outline: none;
   resize: vertical;
-  min-height: 70px;
+  min-height: 64px;
   transition: border-color .2s;
 }
 .desc-field:focus { border-color: var(--accent); }
 
-/* Sections */
-.modal-section { margin-bottom: 22px; }
-.modal-section:last-of-type { margin-bottom: 8px; }
+.modal-section { margin-bottom: 18px; }
+.modal-section:last-of-type { margin-bottom: 4px; }
 .section-label {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
   font-size: 11px;
   font-weight: 700;
   color: var(--text3);
   letter-spacing: 0.8px;
   text-transform: uppercase;
-  margin-bottom: 12px;
+  margin-bottom: 8px;
 }
 .section-label-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
   flex-wrap: wrap;
 }
 .section-label-row .section-label { margin-bottom: 0; }
@@ -448,20 +465,60 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);trans
   text-align: center;
 }
 
-/* Duration */
-.preset-row {
+/* Compact Duration + Priority Row */
+.dur-prio-row {
   display: flex;
-  gap: 6px;
-  margin-bottom: 10px;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
 }
-.preset-chip {
-  flex: 1;
-  min-width: 52px;
-  padding: 10px 6px;
+.dur-compact { display: flex; flex-direction: column; }
+.dur-inputs {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 5px 10px;
+  transition: border-color .2s;
+}
+.dur-inputs:focus-within { border-color: var(--accent); }
+.dur-in {
+  width: 36px;
+  padding: 4px 0;
+  background: transparent;
+  border: none;
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  outline: none;
+  -moz-appearance: textfield;
+}
+.dur-in::-webkit-outer-spin-button,
+.dur-in::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.dur-u {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text3);
+  margin-right: 4px;
+}
+.dur-u:last-child { margin-right: 0; }
+
+/* Priority Small Button + Popup */
+.prio-compact { display: flex; flex-direction: column; align-items: flex-end; }
+.prio-pop-wrap { position: relative; }
+.prio-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 12px;
   border-radius: 11px;
   border: 1px solid var(--border);
   background: var(--bg3);
-  color: var(--text2);
+  color: var(--text);
   font-family: 'Inter', sans-serif;
   font-size: 12.5px;
   font-weight: 600;
@@ -469,48 +526,58 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);trans
   transition: all .18s;
   white-space: nowrap;
 }
-.preset-chip:hover { background: var(--bg4); color: var(--text); border-color: var(--text3); }
-.preset-chip:active { transform: scale(0.96); }
+.prio-btn.sc { border-color: var(--red); color: var(--red); background: var(--rbg); }
+.prio-btn.sh { border-color: var(--yellow); color: var(--yellow); background: var(--ybg); }
+.prio-btn.sm { border-color: var(--green); color: var(--green); background: var(--gbg); }
+.prio-btn.sl { border-color: var(--blue); color: var(--blue); background: var(--bbg); }
+.prio-dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; flex-shrink: 0; }
 
-.duration-input-row {
+.prio-pop {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  min-width: 140px;
+  background: var(--bg2);
+  border: 1px solid var(--border2);
+  border-radius: 14px;
+  padding: 5px;
+  box-shadow: var(--shadow2);
+  z-index: 60;
+  display: none;
+  flex-direction: column;
+  gap: 2px;
+}
+.prio-pop.open { display: flex; animation: fdwn .14s ease; }
+.prio-opt {
   display: flex;
   align-items: center;
-  gap: 8px;
-}
-.duration-input {
-  flex: 1;
-  padding: 12px 14px;
-  border-radius: 11px;
-  border: 1px solid var(--border);
-  background: var(--bg3);
-  color: var(--text);
+  gap: 9px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  border: none;
+  background: transparent;
+  color: var(--text2);
   font-family: 'Inter', sans-serif;
-  font-size: 16px;
+  font-size: 13px;
   font-weight: 600;
-  text-align: center;
-  outline: none;
-  transition: border-color .2s;
-  -moz-appearance: textfield;
+  cursor: pointer;
+  text-align: left;
+  transition: background .15s, color .15s;
 }
-.duration-input:focus { border-color: var(--accent); }
-.duration-input::-webkit-outer-spin-button,
-.duration-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
-.duration-unit {
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--text3);
-  letter-spacing: 0.4px;
-  flex-shrink: 0;
-  text-transform: uppercase;
-  width: 30px;
-}
+.prio-opt:hover { background: var(--bg3); color: var(--text); }
+.prio-opt.active { background: var(--bg3); color: var(--text); }
+.pdot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.pdot.critical { background: var(--red); }
+.pdot.high { background: var(--yellow); }
+.pdot.medium { background: var(--green); }
+.pdot.low { background: var(--blue); }
 
 /* Mini buttons */
 .mini-btn {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 7px 11px;
+  padding: 6px 10px;
   border-radius: 9px;
   border: 1px solid var(--border);
   background: var(--bg3);
@@ -524,38 +591,27 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);trans
 }
 .mini-btn:hover { background: var(--bg4); color: var(--text); }
 .mini-btn:active { transform: scale(.95); }
-.mini-btn.primary {
-  background: var(--glow);
-  color: var(--accent);
-  border-color: var(--accent);
-}
-.mini-btn.primary:hover {
-  background: var(--accent);
-  color: #fff;
-}
+.mini-btn.primary { background: var(--glow); color: var(--accent); border-color: var(--accent); }
+.mini-btn.primary:hover { background: var(--accent); color: #fff; }
 
-/* Compact single-line subtask rows */
-.subtask-list { display: flex; flex-direction: column; gap: 6px; }
-.subtask-list:empty::after {
-  content: 'No subtasks yet';
-  display: block;
-  text-align: center;
-  padding: 6px 0 2px;
-  font-size: 12px;
-  color: var(--text3);
-}
-
+/* Subtask editor rows: full wrapping text, no word limits, optional details */
+.subtask-list { display: flex; flex-direction: column; gap: 8px; }
 .sub-row {
   display: flex;
-  align-items: center;
+  flex-direction: column;
   gap: 6px;
-  padding: 6px 8px 6px 10px;
+  padding: 8px 8px 8px 10px;
   background: var(--bg3);
   border-radius: 12px;
   border: 1px solid transparent;
-  transition: border-color .2s, background .2s;
+  transition: border-color .2s;
 }
-.sub-row:focus-within { border-color: var(--accent); background: var(--bg3); }
+.sub-row:focus-within { border-color: var(--accent); }
+.sub-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+}
 .sub-idx {
   width: 20px; height: 20px;
   border-radius: 6px;
@@ -567,18 +623,23 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);trans
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  margin-top: 5px;
 }
 .sub-name {
   flex: 1;
   min-width: 0;
-  padding: 7px 6px;
+  padding: 5px 4px;
   background: transparent;
   border: none;
   color: var(--text);
   font-family: 'Inter', sans-serif;
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 500;
+  line-height: 1.45;
   outline: none;
+  resize: none;
+  overflow: hidden;
+  min-height: 28px;
 }
 .sub-name::placeholder { color: var(--text3); font-weight: 400; }
 .sub-time {
@@ -587,18 +648,19 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);trans
   gap: 1px;
   background: var(--bg2);
   border-radius: 8px;
-  padding: 4px 6px;
+  padding: 3px 5px;
   flex-shrink: 0;
+  margin-top: 2px;
 }
 .sub-num {
-  width: 30px;
-  padding: 3px 0;
+  width: 26px;
+  padding: 2px 0;
   background: transparent;
   border: none;
   text-align: center;
   color: var(--text);
   font-family: 'Inter', sans-serif;
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 600;
   outline: none;
   -moz-appearance: textfield;
@@ -611,9 +673,23 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);trans
   font-weight: 700;
   color: var(--text3);
   margin-right: 2px;
-  letter-spacing: 0.2px;
   text-transform: lowercase;
 }
+.sub-note-btn {
+  width: 26px; height: 26px;
+  flex-shrink: 0;
+  border-radius: 7px;
+  border: none;
+  background: transparent;
+  color: var(--text3);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2px;
+  transition: all .18s;
+}
+.sub-note-btn:hover, .sub-note-btn.on { background: var(--bg2); color: var(--accent); }
 .sub-del {
   width: 26px; height: 26px;
   flex-shrink: 0;
@@ -627,17 +703,36 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);trans
   justify-content: center;
   font-size: 17px;
   line-height: 1;
+  margin-top: 2px;
   transition: all .18s;
 }
 .sub-del:hover { background: var(--rbg); color: var(--red); }
 
-.sub-alloc-wrap { margin-top: 12px; }
+.sub-desc-in {
+  width: 100%;
+  padding: 7px 9px;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text2);
+  font-family: 'Inter', sans-serif;
+  font-size: 12.5px;
+  line-height: 1.45;
+  outline: none;
+  resize: none;
+  overflow: hidden;
+  min-height: 32px;
+}
+.sub-desc-in:focus { border-color: var(--accent); color: var(--text); }
+.sub-desc-in::placeholder { color: var(--text3); }
+
+.sub-alloc-wrap { margin-top: 10px; }
 .sub-alloc-bar {
   height: 5px;
   background: var(--bg3);
   border-radius: 3px;
   overflow: hidden;
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
 .sub-alloc-fill {
   height: 100%;
@@ -663,32 +758,22 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);trans
 
 @media (max-width: 360px) {
   .mini-btn span { display: none; }
-  .mini-btn { padding: 8px 10px; }
-  .duration-unit { width: 26px; font-size: 10px; }
-  .task-name-input { font-size: 19px; }
+  .mini-btn { padding: 7px 9px; }
+  .task-name-input { font-size: 18px; }
 }
 
-/* Legacy input styles */
+.fg { margin-bottom: 16px; }
+.flbl { display: block; font-size: 11px; font-weight: 700; color: var(--text3); letter-spacing: 0.7px; text-transform: uppercase; margin-bottom: 8px; }
 .finput{width:100%;padding:14px 16px;border-radius:12px;border:1px solid var(--border);background:var(--bg3);color:var(--text);font-family:'Inter',sans-serif;font-size:15px;outline:none;transition:border-color .2s; resize:vertical;}
 .finput:focus{border-color:var(--accent);}
-.trow{display:flex;gap:10px;align-items:center;}
-.trow .finput{text-align:center;}
-.tsep{color:var(--text2);font-weight:700;font-size:16px;flex-shrink:0;}
-
 .preset-btn { padding: 8px 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg3); color: var(--text2); font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; transition: all 0.2s; }
 .preset-btn:hover { background: var(--bg4); color: var(--text); border-color: var(--text3); }
 .preset-btn:active { transform: scale(0.95); }
 
-.pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;}
-.popt{padding:12px 6px;border-radius:12px;border:1px solid var(--border);background:var(--bg3);color:var(--text2);font-size:12px;font-weight:600;cursor:pointer;transition:all .18s;text-align:center;}
-.popt.sc{border-color:var(--red);color:var(--red);background:var(--rbg);}
-.popt.sh{border-color:var(--yellow);color:var(--yellow);background:var(--ybg);}
-.popt.sm{border-color:var(--green);color:var(--green);background:var(--gbg);}
-.popt.sl{border-color:var(--blue);color:var(--blue);background:var(--bbg);}
 .mactions{display:flex;gap:12px;margin-top:28px;}
-.bcancel{flex:1;padding:16px;border-radius:16px;border:1px solid var(--border);background:var(--bg3);color:var(--text2);font-family:'Inter',sans-serif;font-size:15px;font-weight:600;cursor:pointer;transition:background 0.2s, color 0.2s;}
+.bcancel{flex:1;padding:14px;border-radius:14px;border:1px solid var(--border);background:var(--bg3);color:var(--text2);font-family:'Inter',sans-serif;font-size:14px;font-weight:600;cursor:pointer;transition:background 0.2s, color 0.2s;}
 .bcancel:hover{background:var(--bg4);color:var(--text);}
-.bsave{flex:2;padding:16px;border-radius:16px;border:none;background:var(--accent);color:#fff;font-family:'Inter',sans-serif;font-size:15px;font-weight:600;cursor:pointer;box-shadow:0 4px 16px var(--glow);}
+.bsave{flex:2;padding:14px;border-radius:14px;border:none;background:var(--accent);color:#fff;font-family:'Inter',sans-serif;font-size:14px;font-weight:600;cursor:pointer;box-shadow:0 4px 16px var(--glow);}
 
 .tlist{overflow-y:auto;overflow-x:hidden;}
 .titem{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:14px;border:1px solid var(--border);background:var(--bg3);margin-bottom:8px;cursor:pointer;transition:all .2s;}
@@ -750,16 +835,26 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);trans
   </div>
 
   <div class="content" id="content">
-    <div id="miniTimer" class="mini-timer" style="display:none;" onclick="maximizeActive()">
-      <div class="mt-info">
-        <div class="p-pill" id="mtpill"></div>
-        <div class="mt-name" id="mtname">Task Name</div>
+    <div id="miniTimerWrap" class="mt-wrap" style="display:none;">
+      <div class="mt-bg mt-bg-left">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>
+        <span>Queue</span>
       </div>
-      <div class="mt-right">
-        <div class="mt-time" id="mttime">0:00</div>
-        <button class="mt-play" id="mtPlayBtn" onclick="pauseResume(event)">
-          <svg id="mtPauseIco" width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
-        </button>
+      <div class="mt-bg mt-bg-right">
+        <span>Queue</span>
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><polyline points="15 14 20 9 15 4"/><path d="M4 20v-7a4 4 0 0 1 4-4h12"/></svg>
+      </div>
+      <div id="miniTimer" class="mini-timer">
+        <div class="mt-info">
+          <div class="p-pill" id="mtpill"></div>
+          <div class="mt-name" id="mtname">Task Name</div>
+        </div>
+        <div class="mt-right">
+          <div class="mt-time" id="mttime">0:00</div>
+          <button class="mt-play" id="mtPlayBtn" onclick="pauseResume(event)">
+            <svg id="mtPauseIco" width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+          </button>
+        </div>
       </div>
     </div>
 
@@ -773,21 +868,21 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);trans
       <div class="at-secondary-ctrls">
         <div class="at-sec-left">
           <button class="sec-btn" onclick="editActiveTask()" title="Edit active task">
-            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+            <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
           </button>
           <button class="sec-btn" onclick="resetActive()" title="Reset Timer">
-            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-4.58"/></svg>
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-4.58"/></svg>
           </button>
           <button class="sec-btn del" onclick="deleteActive()" title="Delete Task">
-            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
           </button>
         </div>
         <button class="sec-btn" onclick="minimizeActive()" title="Minimize Task">
-          <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
       <div class="at-info-center">
-        <div class="p-pill" id="atpill" style="margin-bottom: 8px;"></div>
+        <div class="p-pill" id="atpill"></div>
         <div class="at-name" id="atname"></div>
       </div>
       <div class="ring-wrap">
@@ -801,23 +896,17 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);trans
       </div>
       <div class="at-primary-ctrls">
         <div class="ctrl-wrap">
-          <button class="pbtn" onclick="skipAndNextActive()" title="Complete & Load Next"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg></button>
+          <button class="pbtn" onclick="skipAndNextActive()" title="Skip"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg></button>
           <span class="ctrl-lbl">Skip</span>
         </div>
         <div class="ctrl-wrap">
-          <button class="pbtn" id="pauseBtn" onclick="pauseResume()"><svg id="pauseIco" width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg></button>
+          <button class="pbtn" id="pauseBtn" onclick="pauseResume()"><svg id="pauseIco" width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg></button>
           <span class="ctrl-lbl" id="pauseLbl">Pause</span>
         </div>
         <div class="ctrl-wrap">
-          <button class="pbtn" onclick="completeActive()" title="Complete"><svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></button>
+          <button class="pbtn" onclick="completeActive()" title="Complete"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></button>
           <span class="ctrl-lbl">Complete</span>
         </div>
-      </div>
-      <div class="chips">
-        <button class="chip" onclick="addTime(60)">+ 1m</button>
-        <button class="chip" onclick="addTime(300)">+ 5m</button>
-        <button class="chip" onclick="addTime(600)">+ 10m</button>
-        <button class="chip" onclick="openCustomTime()">+ Custom</button>
       </div>
       <div class="at-subs" id="atSubs"></div>
     </div>
@@ -883,8 +972,8 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);trans
     <div class="grace-wrap">
       <div class="grace-top">
         <div class="dicon"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
-        <div style="flex:1;min-width:0;"><div style="font-size:14px;font-weight:500;">Overdue Grace Time</div><div style="font-size:11px;color:var(--text3);margin-top:2px;">Buffer after 0:00 before overdue</div></div>
-        <span class="dbadge" id="graceCurLbl">20s</span>
+        <div style="flex:1;min-width:0;"><div style="font-size:14px;font-weight:500;">Overdue Grace Time</div></div>
+        <span class="dbadge" id="graceCurLbl">15s</span>
       </div>
       <div class="grace-pills">
         <button type="button" class="gpill" data-gval="5" onclick="selectGracePreset(5)">5s</button>
@@ -925,19 +1014,6 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);trans
   </div>
 </div>
 
-<div class="mscrim" id="custM">
-  <div class="modal">
-    <div class="mtitle">Add Extra Time</div>
-    <div class="fg"><label class="flbl">Extra Duration</label>
-      <div class="trow">
-        <input class="finput" type="number" id="emins" placeholder="00" min="0" style="flex:1;"><span class="tsep">m</span>
-        <input class="finput" type="number" id="esecs" placeholder="00" min="0" max="59" style="flex:1;"><span class="tsep">s</span>
-      </div>
-    </div>
-    <div class="mactions"><button class="bcancel" onclick="closeCust()">Cancel</button><button class="bsave" onclick="addCustTime()">Add Time</button></div>
-  </div>
-</div>
-
 <div class="mscrim" id="tmplM">
   <div class="modal" style="display:flex; flex-direction:column; height:100%;">
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;flex-shrink:0;">
@@ -955,7 +1031,7 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);trans
 <div class="mscrim" id="saveTM">
   <div class="modal">
     <div class="mtitle">Save as Template</div>
-    <div class="fg"><label class="flbl">Template Name</label><input class="finput" type="text" id="tmplN" placeholder="e.g. Morning Routine" maxlength="50"></div>
+    <div class="fg"><label class="flbl">Template Name</label><input class="finput" type="text" id="tmplN" placeholder="Template name" maxlength="50"></div>
     <div class="mactions"><button class="bcancel" onclick="closeSaveTmpl()">Cancel</button><button class="bsave" onclick="doSaveTmpl()">Save</button></div>
   </div>
 </div>
@@ -976,7 +1052,7 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);trans
   </div>
 </div>
 
-<!-- ===== REDESIGNED TASK MODAL ===== -->
+<!-- ===== TASK MODAL ===== -->
 <div class="mscrim" id="taskM">
   <div class="modal modal-task">
     <div class="modal-head">
@@ -987,30 +1063,44 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);trans
     </div>
 
     <div class="modal-body">
-      <!-- Name + Description -->
       <div class="name-section">
-        <input class="task-name-input" type="text" id="tname" placeholder="What needs to be done?" maxlength="80">
+        <input class="task-name-input" type="text" id="tname" placeholder="Task name" maxlength="120">
         <button type="button" class="desc-toggle" id="descToggle" onclick="toggleDesc()">
           <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-          Add description
+          Description
         </button>
-        <textarea class="desc-field" id="tdesc" rows="3" placeholder="Optional notes or details..." maxlength="500" style="display:none;"></textarea>
+        <textarea class="desc-field" id="tdesc" rows="3" placeholder="Description" maxlength="500" style="display:none;"></textarea>
       </div>
 
-      <!-- Duration -->
+      <!-- Compact Duration + Priority Popup -->
       <div class="modal-section">
-        <div class="section-label">Duration</div>
-        <div class="preset-row">
-          <button type="button" class="preset-chip" onclick="setPresetTask(5)">5m</button>
-          <button type="button" class="preset-chip" onclick="setPresetTask(15)">15m</button>
-          <button type="button" class="preset-chip" onclick="setPresetTask(25)">25m</button>
-          <button type="button" class="preset-chip" onclick="setPresetTask(60)">1h</button>
-        </div>
-        <div class="duration-input-row">
-          <input class="duration-input" type="number" id="tmins" placeholder="00" min="0" max="999" oninput="updateSubAlloc()">
-          <span class="duration-unit">min</span>
-          <input class="duration-input" type="number" id="tsecs" placeholder="00" min="0" max="59" oninput="updateSubAlloc()">
-          <span class="duration-unit">sec</span>
+        <div class="dur-prio-row">
+          <div class="dur-compact">
+            <div class="section-label">Duration</div>
+            <div class="dur-inputs">
+              <input class="dur-in" type="number" id="tmins" placeholder="00" min="0" max="999" oninput="updateSubAlloc()">
+              <span class="dur-u">m</span>
+              <input class="dur-in" type="number" id="tsecs" placeholder="00" min="0" max="59" oninput="updateSubAlloc()">
+              <span class="dur-u">s</span>
+            </div>
+          </div>
+
+          <div class="prio-compact">
+            <div class="section-label">Priority</div>
+            <div class="prio-pop-wrap" id="prioPopWrap">
+              <button type="button" class="prio-btn sm" id="prioTrigger" onclick="togglePrioPop(event)">
+                <span class="prio-dot"></span>
+                <span id="prioLbl">Medium</span>
+                <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="prio-pop" id="prioPop">
+                <button type="button" class="prio-opt" data-p="critical" onclick="selectPrio('critical')"><span class="pdot critical"></span>Critical</button>
+                <button type="button" class="prio-opt" data-p="high" onclick="selectPrio('high')"><span class="pdot high"></span>High</button>
+                <button type="button" class="prio-opt" data-p="medium" onclick="selectPrio('medium')"><span class="pdot medium"></span>Medium</button>
+                <button type="button" class="prio-opt" data-p="low" onclick="selectPrio('low')"><span class="pdot low"></span>Low</button>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -1035,17 +1125,6 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);trans
           <div class="sub-alloc" id="subAlloc"></div>
         </div>
       </div>
-
-      <!-- Priority -->
-      <div class="modal-section">
-        <div class="section-label">Priority</div>
-        <div class="pgrid">
-          <button class="popt" data-p="critical">Critical</button>
-          <button class="popt" data-p="high">High</button>
-          <button class="popt" data-p="medium">Medium</button>
-          <button class="popt" data-p="low">Low</button>
-        </div>
-      </div>
     </div>
 
     <div class="modal-foot">
@@ -1057,8 +1136,7 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);trans
 
 <div class="mscrim" id="fabTmplM">
   <div class="modal" style="display:flex; flex-direction:column; max-height:70vh;">
-    <div class="mtitle" style="margin-bottom:6px;">Insert Template</div>
-    <p style="color:var(--text2);font-size:13px;margin-bottom:18px;line-height:1.5;">Tap a template to add all of its tasks to your queue.</p>
+    <div class="mtitle" style="margin-bottom:18px;">Insert Template</div>
     <div class="tlist" id="fabTmplList" style="flex:1;min-height:0;"></div>
     <div class="mactions" style="margin-top:20px;flex-shrink:0;"><button class="bcancel" onclick="closeFabTmpl()">Cancel</button></div>
   </div>
@@ -1193,6 +1271,8 @@ let collapsedFolderGroups = JSON.parse(localStorage.getItem('ff_collapsed_folder
 let selectedIds = new Set();
 let selectionContext = 'queue';
 let editSubtasks = [];
+let openSubNotes = new Set();
+let expandedSubIds = new Set();
 let currentSubIdx = -2;
 let _editWasRunning = false;
 
@@ -1226,14 +1306,27 @@ window.updateGraceSetting = function(val) {
 };
 syncGraceUI();
 
-let confirmCb = null;
-window.openConfirm = function(t, m, cb) {
+// ===== CONFIRM MODAL =====
+let confirmCb = null, confirmCancelCb = null;
+window.openConfirm = function(t, m, cb, cancelCb = null) {
   document.getElementById('confirmT').textContent = t;
   document.getElementById('confirmMsg').textContent = m;
-  confirmCb = cb; document.getElementById('confirmM').classList.add('open');
-}
-window.closeConfirm = function() { document.getElementById('confirmM').classList.remove('open'); confirmCb = null; }
-document.getElementById('confirmBtn').onclick = () => { if(confirmCb) confirmCb(); closeConfirm(); };
+  confirmCb = cb;
+  confirmCancelCb = cancelCb;
+  document.getElementById('confirmM').classList.add('open');
+};
+window.closeConfirm = function(wasConfirmed = false) {
+  document.getElementById('confirmM').classList.remove('open');
+  const cancel = confirmCancelCb;
+  confirmCb = null;
+  confirmCancelCb = null;
+  if (!wasConfirmed && cancel) cancel();
+};
+document.getElementById('confirmBtn').onclick = () => {
+  const cb = confirmCb;
+  closeConfirm(true);
+  if (cb) cb();
+};
 
 let astLoad = JSON.parse(localStorage.getItem('ff_active') || 'null');
 if (astLoad && astLoad.id) {
@@ -1282,7 +1375,9 @@ window.clearAllTasks = function() {
   openConfirm("Clear Queue", "Move all tasks in the queue to the bin?", () => {
      const now = Date.now();
      tasks.forEach(t => { t.deletedAt = now; deleted.unshift(t); });
-     tasks = []; save(); render(); toast('Queue cleared.');
+     tasks = [];
+     if (activeId) stopTimerLocalUI();
+     save(); render(); toast('Queue cleared.');
   });
 }
 
@@ -1293,7 +1388,10 @@ function closeDrawer(){drawer.classList.remove('open');dscrim.classList.remove('
 
 const sortBtn=document.getElementById('sortBtn'),sdrop=document.getElementById('sdrop');
 sortBtn.onclick=e=>{e.stopPropagation();sdrop.classList.toggle('open');};
-document.addEventListener('click',()=>sdrop.classList.remove('open'));
+document.addEventListener('click',(e)=>{
+  sdrop.classList.remove('open');
+  if(!e.target.closest('#prioPopWrap')) closePrioPop();
+});
 document.querySelectorAll('.sopt').forEach(o=>{
   o.onclick=e=>{
     e.stopPropagation();
@@ -1413,13 +1511,15 @@ window.doSelectionAction = function(action){
   const count = selectedIds.size;
   if(selectionContext === 'queue'){
     if(action === 'delete'){
-      const now = Date.now();
-      const toDelete = tasks.filter(t => selectedIds.has(t.id));
-      toDelete.forEach(t => { t.deletedAt = now; deleted.unshift(t); });
-      tasks = tasks.filter(t => !selectedIds.has(t.id));
-      if(activeId && selectedIds.has(activeId)) stopTimerLocalUI();
-      clearSelection(); save(); render();
-      toast(`${count} task${count!==1?'s':''} deleted.`);
+      openConfirm("Delete Tasks", `Move ${count} selected task${count!==1?'s':''} to the bin?`, () => {
+        const now = Date.now();
+        const toDelete = tasks.filter(t => selectedIds.has(t.id));
+        toDelete.forEach(t => { t.deletedAt = now; deleted.unshift(t); });
+        tasks = tasks.filter(t => !selectedIds.has(t.id));
+        if(activeId && selectedIds.has(activeId)) stopTimerLocalUI();
+        clearSelection(); save(); render();
+        toast(`${count} task${count!==1?'s':''} deleted.`);
+      });
     }
   } else if(selectionContext === 'folder'){
     const list = curFolder === 'completed' ? completed : deleted;
@@ -1435,15 +1535,20 @@ window.doSelectionAction = function(action){
       toast(`${count} item${count!==1?'s':''} restored.`);
     } else if(action === 'delete'){
       if(curFolder === 'completed'){
-        const now = Date.now();
-        items.forEach(t => { t.deletedAt = now; deleted.unshift(t); });
-        completed = completed.filter(t => !selectedIds.has(t.id));
-        clearSelection(); save(); renderFolderC(); render();
-        toast(`${count} moved to Bin.`);
+        openConfirm("Move to Bin", `Move ${count} selected item${count!==1?'s':''} to the bin?`, () => {
+          const now = Date.now();
+          const curItems = completed.filter(t => selectedIds.has(t.id));
+          curItems.forEach(t => { t.deletedAt = now; deleted.unshift(t); });
+          completed = completed.filter(t => !selectedIds.has(t.id));
+          clearSelection(); save(); renderFolderC(); render();
+          toast(`${count} moved to Bin.`);
+        });
       } else {
-        deleted = deleted.filter(t => !selectedIds.has(t.id));
-        clearSelection(); save(); renderFolderC(); render();
-        toast(`${count} permanently deleted.`);
+        openConfirm("Delete Permanently", `Permanently delete ${count} selected item${count!==1?'s':''}?`, () => {
+          deleted = deleted.filter(t => !selectedIds.has(t.id));
+          clearSelection(); save(); renderFolderC(); render();
+          toast(`${count} permanently deleted.`);
+        });
       }
     }
   }
@@ -1467,7 +1572,90 @@ window.setCompFilter = function(f){
   clearSelection(); renderFolderC();
 };
 
-// ===== SWIPE =====
+// ===== MINI TIMER SWIPE TO RETURN TO QUEUE =====
+(function setupMiniTimerSwipe(){
+  const mt = document.getElementById('miniTimer');
+  const wrap = document.getElementById('miniTimerWrap');
+  const bgL = wrap.querySelector('.mt-bg-left');
+  const bgR = wrap.querySelector('.mt-bg-right');
+  let startX = 0, startY = 0, dragging = false, isSw = null, swiped = false, dx = 0;
+
+  function resetMtVisual(){
+    mt.style.transition = 'transform 0.24s cubic-bezier(0.2, 0.8, 0.2, 1)';
+    mt.style.transform = 'translateX(0)';
+    setTimeout(() => { bgL.style.opacity = 0; bgR.style.opacity = 0; }, 220);
+  }
+
+  mt.addEventListener('pointerdown', (e) => {
+    if (e.target.closest('#mtPlayBtn')) return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    startX = e.clientX; startY = e.clientY;
+    dragging = true; isSw = null; swiped = false; dx = 0;
+    mt.style.transition = 'none';
+    try { mt.setPointerCapture(e.pointerId); } catch(_) {}
+  });
+
+  mt.addEventListener('pointermove', (e) => {
+    if (!dragging) return;
+    dx = e.clientX - startX;
+    const dy = e.clientY - startY;
+    if (isSw === null) {
+      if (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy)) isSw = true;
+      else if (Math.abs(dy) > 10) isSw = false;
+    }
+    if (isSw) {
+      mt.style.transform = `translateX(${dx}px)`;
+      if (dx > 0) { bgL.style.opacity = Math.min(dx / 65, 1); bgR.style.opacity = 0; }
+      else { bgL.style.opacity = 0; bgR.style.opacity = Math.min(-dx / 65, 1); }
+    }
+  });
+
+  function finishMtSwipe(e) {
+    if (!dragging) return;
+    dragging = false;
+    try { mt.releasePointerCapture(e.pointerId); } catch(_) {}
+    if (isSw) {
+      swiped = true;
+      if (Math.abs(dx) > 75) {
+        mt.style.transition = 'transform 0.22s ease-out';
+        mt.style.transform = `translateX(${dx > 0 ? '100%' : '-100%'})`;
+        setTimeout(() => {
+          mt.style.transition = 'none';
+          mt.style.transform = 'translateX(0)';
+          bgL.style.opacity = 0; bgR.style.opacity = 0;
+          window.returnActiveToQueue();
+        }, 200);
+      } else {
+        resetMtVisual();
+      }
+    }
+    isSw = null;
+  }
+
+  mt.addEventListener('pointerup', finishMtSwipe);
+  mt.addEventListener('pointercancel', finishMtSwipe);
+  mt.addEventListener('click', (e) => {
+    if (e.target.closest('#mtPlayBtn')) return;
+    if (swiped) { swiped = false; return; }
+    window.maximizeActive();
+  });
+})();
+
+window.returnActiveToQueue = function() {
+  if (!activeId) return;
+  const t = tasks.find(x => x.id === activeId);
+  if (t) {
+    const rem = secsLeft > 0 ? secsLeft : origSecs;
+    t.mins = Math.floor(rem / 60);
+    t.secs = rem % 60;
+  }
+  stopTimerLocalUI();
+  save();
+  render();
+  toast('Moved back to queue.');
+};
+
+// ===== TASK CARD SWIPE =====
 let swEl = null, swStartX = 0, swStartY = 0, isSw = null;
 function onSwipeStart(e){
   if(selectedIds.size > 0) return;
@@ -1487,13 +1675,31 @@ function onSwipeMove(e){
 }
 function onSwipeEnd(e){
   if(!swEl) return;
+  const cardEl = swEl;
+  const wrap = cardEl.parentElement;
   if(isSw){
-    const dx = parseFloat(swEl.style.transform.replace('translateX(','')) || 0;
-    swEl.style.transition = 'transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1)';
-    const tid = swEl.dataset.id;
-    if(dx > 80){ swEl.style.transform = `translateX(100%)`; setTimeout(()=> window.completeTask(tid), 250); }
-    else if(dx < -80){ swEl.style.transform = `translateX(-100%)`; setTimeout(()=> window.deleteTask(tid), 250); }
-    else { swEl.style.transform = `translateX(0)`; const wrap = swEl.parentElement; setTimeout(() => { wrap.querySelector('.ti-bg-left').style.opacity = 0; wrap.querySelector('.ti-bg-right').style.opacity = 0; }, 250); }
+    const dx = parseFloat(cardEl.style.transform.replace('translateX(','')) || 0;
+    cardEl.style.transition = 'transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1)';
+    const tid = cardEl.dataset.id;
+    const snapBack = () => {
+      cardEl.style.transition = 'transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1)';
+      cardEl.style.transform = 'translateX(0)';
+      setTimeout(() => {
+        const bgL = wrap.querySelector('.ti-bg-left');
+        const bgR = wrap.querySelector('.ti-bg-right');
+        if (bgL) bgL.style.opacity = 0;
+        if (bgR) bgR.style.opacity = 0;
+      }, 250);
+    };
+    if(dx > 80){
+      cardEl.style.transform = `translateX(100%)`;
+      setTimeout(()=> window.completeTask(tid), 250);
+    } else if(dx < -80){
+      cardEl.style.transform = `translateX(-100%)`;
+      setTimeout(()=> window.deleteTask(tid, snapBack), 220);
+    } else {
+      snapBack();
+    }
   }
   swEl = null;
 }
@@ -1531,7 +1737,7 @@ function renderTasks(qArray){
   const q = sorted(qArray);
   hdr.style.display = (q.length && !groupByTemplate) ? 'flex' : 'none';
   if(!tasks.length&&!activeId){
-    el.innerHTML=`<div class="empty"><svg width="64" height="64" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><p>No tasks yet.<br>Tap <strong>+</strong> to get started.</p></div>`;
+    el.innerHTML=`<div class="empty"><svg width="64" height="64" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><p>No tasks yet.</p></div>`;
     return;
   }
   el.innerHTML='';
@@ -1572,12 +1778,13 @@ function buildTaskCard(task, dragEnabled){
   const w = document.createElement('div');
   w.className = 'ti-wrap';
   const badge = task.tmplName
-    ? `<div class="tmpl-badge" title="From template: ${esc(task.tmplName)}"><svg width="10" height="10" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg><span>${esc(task.tmplName)}</span></div>` : '';
+    ? `<div class="tmpl-badge" title="${esc(task.tmplName)}"><svg width="10" height="10" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg><span>${esc(task.tmplName)}</span></div>` : '';
   const isSelected = selectedIds.has(task.id);
   let subHint = '';
   if (task.subtasks && task.subtasks.length) {
     const subSecs = task.subtasks.reduce((a,s)=>a+(s.mins||0)*60+(s.secs||0),0);
-    subHint = `<div class="tsub-hint"><svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>${task.subtasks.length} subtask${task.subtasks.length!==1?'s':''} · ${fmt(subSecs)}</div>`;
+    const timePart = subSecs > 0 ? ` · ${fmt(subSecs)}` : '';
+    subHint = `<div class="tsub-hint"><svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>${task.subtasks.length} subtask${task.subtasks.length!==1?'s':''}${timePart}</div>`;
   }
   w.innerHTML = `
     <div class="ti-bg ti-bg-left"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
@@ -1721,6 +1928,7 @@ function buildFolderItem(t, ts){
 }
 window.handleFolderItemClick = function(id){ if(selectedIds.size > 0) window.toggleSelect(id); };
 window.emptyBin = function() {
+  if(!deleted.length) { toast('Bin is already empty.'); return; }
   openConfirm("Empty Bin", "Delete all items permanently? This cannot be undone.", () => {
     deleted = []; save(); renderFolderC(); render(); toast('Bin emptied.');
   });
@@ -1732,15 +1940,24 @@ window.startTask = function(id, autoStart = true){
   const t=tasks.find(x=>x.id===id);if(!t)return;
   activeId=id; totalSecs=t.mins*60+t.secs; secsLeft=totalSecs; origSecs=totalSecs;
   paused = !autoStart; isMinimized = false; currentSubIdx = -2;
+  expandedSubIds.clear();
   showAT(t); syncPlayPauseUI();
   if(autoStart) { tick(); } save(); render();
 }
 function showAT(t){
-  if(isMinimized) { document.getElementById('atOverlay').style.display='none'; document.getElementById('miniTimer').style.display='flex'; }
-  else { document.getElementById('atOverlay').style.display='flex'; document.getElementById('miniTimer').style.display='none'; }
-  document.getElementById('atname').textContent=t.name; document.getElementById('mtname').textContent=t.name;
-  document.getElementById('atpill').className = 'p-pill ' + t.priority; document.getElementById('atpill').textContent = t.priority;
-  document.getElementById('mtpill').className = 'p-pill ' + t.priority; document.getElementById('mtpill').textContent = t.priority;
+  if(isMinimized) {
+    document.getElementById('atOverlay').style.display='none';
+    document.getElementById('miniTimerWrap').style.display='block';
+  } else {
+    document.getElementById('atOverlay').style.display='flex';
+    document.getElementById('miniTimerWrap').style.display='none';
+  }
+  document.getElementById('atname').textContent=t.name;
+  document.getElementById('mtname').textContent=t.name;
+  document.getElementById('atpill').className = 'p-pill ' + t.priority;
+  document.getElementById('atpill').textContent = t.priority;
+  document.getElementById('mtpill').className = 'p-pill ' + t.priority;
+  document.getElementById('mtpill').textContent = t.priority;
   renderAtSubs(t); updRing();
 }
 function syncPlayPauseUI() {
@@ -1820,51 +2037,210 @@ function updRing(){
     if (t) updateAtSubActive(t);
   }
 }
+
+// ===== TIMER SUBTASKS (EXPANDABLE + SWIPEABLE) =====
+function getSubtaskTimings(t) {
+  const starts = [], durations = [];
+  let acc = 0;
+  (t.subtasks || []).forEach(s => {
+    const d = (s.mins || 0) * 60 + (s.secs || 0);
+    starts.push(acc);
+    durations.push(d);
+    acc += d;
+  });
+  return { starts, durations };
+}
+
+function isSubDone(s, i, elapsed, starts, durations) {
+  if (typeof s.done === 'boolean') return s.done;
+  return durations[i] > 0 && elapsed >= starts[i] + durations[i];
+}
+
 function renderAtSubs(t){
   const el = document.getElementById('atSubs');
   if(!el) return;
   currentSubIdx = -2;
   if(!t || !t.subtasks || !t.subtasks.length){ el.innerHTML = ''; return; }
-  el.innerHTML = t.subtasks.map((s, i) => {
-    const secs = (s.mins||0)*60 + (s.secs||0);
-    return `<div class="at-sub" data-si="${i}" onclick="jumpToSubtask(${i})" title="Jump to this subtask"><div class="at-sub-fill"></div><span class="at-sub-name">${esc(s.name)}</span><span class="at-sub-time">${fmt(secs)}</span></div>`;
-  }).join('');
+  el.innerHTML = '';
+  const elapsed = Math.max(0, totalSecs - secsLeft);
+  const { starts, durations } = getSubtaskTimings(t);
+
+  t.subtasks.forEach((s, i) => {
+    const secs = durations[i];
+    const done = isSubDone(s, i, elapsed, starts, durations);
+    const expanded = expandedSubIds.has(s.id);
+
+    const wrap = document.createElement('div');
+    wrap.className = 'at-sub-wrap';
+    wrap.dataset.si = i;
+
+    wrap.innerHTML = `
+      <div class="at-sub-bg at-sub-bg-left"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+      <div class="at-sub-bg at-sub-bg-right"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg></div>
+      <div class="at-sub ${done ? 'done' : ''} ${expanded ? 'expanded' : ''}" data-si="${i}" data-sid="${esc(s.id)}">
+        <div class="at-sub-fill"></div>
+        <div class="at-sub-main">
+          <div class="at-sub-check">${done ? '<svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>' : ''}</div>
+          <span class="at-sub-name">${esc(s.name)}</span>
+          ${secs > 0 ? `<span class="at-sub-time">${fmt(secs)}</span>` : ''}
+          <svg class="at-sub-chev" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="at-sub-details">
+          ${s.desc ? `<div class="at-sub-desc">${esc(s.desc)}</div>` : ''}
+          <div class="at-sub-actions">
+            ${secs > 0 ? `<button type="button" class="at-sub-act jump-act" onclick="jumpToSubtask(${i}); event.stopPropagation();"><svg width="12" height="12" fill="currentColor" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>Jump</button>` : ''}
+            <button type="button" class="at-sub-act done-act" onclick="toggleActiveSubtaskDone(${i}); event.stopPropagation();"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>${done ? 'Undo' : 'Complete'}</button>
+            <button type="button" class="at-sub-act del-act" onclick="deleteActiveSubtask(${i}); event.stopPropagation();"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>Delete</button>
+          </div>
+        </div>
+      </div>
+    `;
+
+    const card = wrap.querySelector('.at-sub');
+    attachSubSwipe(card, wrap, i, s.id);
+    el.appendChild(wrap);
+  });
+
   updateAtSubActive(t);
 }
+
+function attachSubSwipe(card, wrap, idx, subId) {
+  const bgL = wrap.querySelector('.at-sub-bg-left');
+  const bgR = wrap.querySelector('.at-sub-bg-right');
+  let startX = 0, startY = 0, dragging = false, isSw = null, swiped = false, dx = 0;
+
+  function snapBack() {
+    card.style.transition = 'transform 0.24s cubic-bezier(0.2, 0.8, 0.2, 1)';
+    card.style.transform = 'translateX(0)';
+    setTimeout(() => { bgL.style.opacity = 0; bgR.style.opacity = 0; }, 220);
+  }
+
+  card.addEventListener('pointerdown', (e) => {
+    if (e.target.closest('.at-sub-act')) return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    startX = e.clientX; startY = e.clientY;
+    dragging = true; isSw = null; swiped = false; dx = 0;
+    card.style.transition = 'none';
+    try { card.setPointerCapture(e.pointerId); } catch(_) {}
+  });
+
+  card.addEventListener('pointermove', (e) => {
+    if (!dragging) return;
+    dx = e.clientX - startX;
+    const dy = e.clientY - startY;
+    if (isSw === null) {
+      if (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy)) isSw = true;
+      else if (Math.abs(dy) > 10) isSw = false;
+    }
+    if (isSw) {
+      card.style.transform = `translateX(${dx}px)`;
+      if (dx > 0) { bgL.style.opacity = Math.min(dx / 55, 1); bgR.style.opacity = 0; }
+      else { bgL.style.opacity = 0; bgR.style.opacity = Math.min(-dx / 55, 1); }
+    }
+  });
+
+  function finishSwipe(e) {
+    if (!dragging) return;
+    dragging = false;
+    try { card.releasePointerCapture(e.pointerId); } catch(_) {}
+    if (isSw) {
+      swiped = true;
+      if (dx > 68) {
+        snapBack();
+        window.toggleActiveSubtaskDone(idx);
+      } else if (dx < -68) {
+        card.style.transition = 'transform 0.2s ease-out';
+        card.style.transform = 'translateX(-100%)';
+        setTimeout(() => window.deleteActiveSubtask(idx, snapBack), 180);
+      } else {
+        snapBack();
+      }
+    }
+    isSw = null;
+  }
+
+  card.addEventListener('pointerup', finishSwipe);
+  card.addEventListener('pointercancel', finishSwipe);
+  card.addEventListener('click', (e) => {
+    if (e.target.closest('.at-sub-act')) return;
+    if (swiped) { swiped = false; return; }
+    if (expandedSubIds.has(subId)) expandedSubIds.delete(subId);
+    else expandedSubIds.add(subId);
+    card.classList.toggle('expanded', expandedSubIds.has(subId));
+  });
+}
+
+window.toggleActiveSubtaskDone = function(i) {
+  const t = tasks.find(x => x.id === activeId);
+  if (!t || !t.subtasks || !t.subtasks[i]) return;
+  const elapsed = Math.max(0, totalSecs - secsLeft);
+  const { starts, durations } = getSubtaskTimings(t);
+  const currentlyDone = isSubDone(t.subtasks[i], i, elapsed, starts, durations);
+  t.subtasks[i].done = !currentlyDone;
+  save();
+  renderAtSubs(t);
+};
+
+window.deleteActiveSubtask = function(i, onCancel = null) {
+  const t = tasks.find(x => x.id === activeId);
+  if (!t || !t.subtasks || !t.subtasks[i]) { if (onCancel) onCancel(); return; }
+  const subName = t.subtasks[i].name || 'this subtask';
+  openConfirm("Delete Subtask", `Delete "${subName}"?`, () => {
+    expandedSubIds.delete(t.subtasks[i].id);
+    t.subtasks.splice(i, 1);
+    save();
+    renderAtSubs(t);
+    render();
+    toast('Subtask deleted.');
+  }, onCancel);
+};
+
 function updateAtSubActive(t){
   const el = document.getElementById('atSubs');
   if(!el || !t || !t.subtasks || !t.subtasks.length) return;
   const elapsed = Math.max(0, totalSecs - secsLeft);
-  let idx = -1, acc = 0;
-  const starts = [], durations = [];
+  const { starts, durations } = getSubtaskTimings(t);
+  let idx = -1;
   for (let i = 0; i < t.subtasks.length; i++) {
-    const d = (t.subtasks[i].mins||0)*60 + (t.subtasks[i].secs||0);
-    starts.push(acc); durations.push(d);
-    if (elapsed >= acc && elapsed < acc + d && idx === -1) idx = i;
-    acc += d;
+    const d = durations[i];
+    if (d > 0 && elapsed >= starts[i] && elapsed < starts[i] + d && idx === -1 && t.subtasks[i].done !== true) {
+      idx = i;
+    }
   }
   if (secsLeft < 0) idx = -1;
   const idxChanged = idx !== currentSubIdx;
   currentSubIdx = idx;
+
+  const wraps = [...el.children];
+  wraps.forEach((w, i) => {
+    const c = w.querySelector('.at-sub');
+    if (!c || !t.subtasks[i]) return;
+    const done = isSubDone(t.subtasks[i], i, elapsed, starts, durations);
+    c.classList.toggle('active', i === idx);
+    const wasDone = c.classList.contains('done');
+    if (wasDone !== done) {
+      c.classList.toggle('done', done);
+      const chk = c.querySelector('.at-sub-check');
+      if (chk) chk.innerHTML = done ? '<svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>' : '';
+      const dBtn = c.querySelector('.done-act');
+      if (dBtn) dBtn.innerHTML = `<svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>${done ? 'Undo' : 'Complete'}`;
+    }
+    const fill = c.querySelector('.at-sub-fill');
+    if (fill) {
+      if (done) fill.style.width = '100%';
+      else if (i === idx && durations[i] > 0) {
+        const subProg = Math.min(1, Math.max(0, (elapsed - starts[i]) / durations[i]));
+        fill.style.width = (subProg * 100) + '%';
+      } else fill.style.width = '0%';
+    }
+  });
+
   if (idxChanged) {
-    [...el.children].forEach((c, i) => {
-      c.classList.toggle('active', i === idx);
-      c.classList.toggle('done', elapsed >= starts[i] + durations[i]);
-    });
     const mt = document.getElementById('mtname');
     if (mt) mt.textContent = idx >= 0 ? (t.name + ' · ' + t.subtasks[idx].name) : t.name;
   }
-  [...el.children].forEach((c, i) => {
-    const fill = c.querySelector('.at-sub-fill');
-    if (!fill) return;
-    const isDone = elapsed >= starts[i] + durations[i];
-    if (isDone) fill.style.width = '100%';
-    else if (i === idx && durations[i] > 0) {
-      const subProg = Math.min(1, Math.max(0, (elapsed - starts[i]) / durations[i]));
-      fill.style.width = (subProg * 100) + '%';
-    } else fill.style.width = '0%';
-  });
 }
+
 window.jumpToSubtask = function(i){
   const t = tasks.find(x => x.id === activeId);
   if(!t || !t.subtasks || !t.subtasks[i]) return;
@@ -1882,11 +2258,23 @@ function finalizeActiveTaskMetrics(t) {
   t.wasOverdue = overtime >= overdueGraceSecs && secsLeft < 0;
   t.completedAt = Date.now();
 }
-function stopTimerLocalUI() { clearInterval(ticker);ticker=null;activeId=null;paused=true; isMinimized=false; document.getElementById('atOverlay').style.display='none'; document.getElementById('miniTimer').style.display='none'; const s=document.getElementById('atSubs'); if(s) s.innerHTML=''; }
-function stopTimer(){ if(activeId) { const t=tasks.find(x=>x.id===activeId); if(t){ const rem = Math.max(0, secsLeft); t.mins=Math.floor(rem/60); t.secs=rem%60; } } stopTimerLocalUI(); save(); }
+function stopTimerLocalUI() {
+  clearInterval(ticker); ticker=null; activeId=null; paused=true; isMinimized=false;
+  document.getElementById('atOverlay').style.display='none';
+  document.getElementById('miniTimerWrap').style.display='none';
+  const s=document.getElementById('atSubs'); if(s) s.innerHTML='';
+  expandedSubIds.clear();
+}
+function stopTimer(){
+  if(activeId) {
+    const t=tasks.find(x=>x.id===activeId);
+    if(t){ const rem = secsLeft > 0 ? secsLeft : origSecs; t.mins=Math.floor(rem/60); t.secs=rem%60; }
+  }
+  stopTimerLocalUI(); save();
+}
 window.pauseResume = function(e){ if(e) e.stopPropagation(); paused=!paused; syncPlayPauseUI(); if(paused) { clearInterval(ticker); } else { tick(); } save(); }
-window.minimizeActive = function(){ isMinimized=true; document.getElementById('atOverlay').style.display='none'; document.getElementById('miniTimer').style.display='flex'; save(); }
-window.maximizeActive = function(){ isMinimized=false; document.getElementById('atOverlay').style.display='flex'; document.getElementById('miniTimer').style.display='none'; save(); }
+window.minimizeActive = function(){ isMinimized=true; document.getElementById('atOverlay').style.display='none'; document.getElementById('miniTimerWrap').style.display='block'; save(); }
+window.maximizeActive = function(){ isMinimized=false; document.getElementById('atOverlay').style.display='flex'; document.getElementById('miniTimerWrap').style.display='none'; save(); }
 window.completeActive = function(){
   const t=tasks.find(x=>x.id===activeId); if(!t)return;
   finalizeActiveTaskMetrics(t);
@@ -1908,10 +2296,27 @@ window.completeTask = function(id){
   completed.unshift(t); tasks=tasks.filter(x=>x.id!==id); save(); render();
 }
 window.resetActive = function(){ secsLeft=origSecs; totalSecs=origSecs; currentSubIdx = -2; updRing(); save(); if(!paused) { clearInterval(ticker); tick(); } }
-window.deleteActive = function(){window.deleteTask(activeId);}
-window.deleteTask = function(id){ const t=tasks.find(x=>x.id===id); if(!t)return; t.deletedAt=Date.now(); deleted.unshift(t); tasks=tasks.filter(x=>x.id!==id); if(activeId===id)stopTimerLocalUI(); save(); render(); }
+window.deleteActive = function(){ window.deleteTask(activeId); }
+window.deleteTask = function(id, onCancel = null){
+  const t=tasks.find(x=>x.id===id); if(!t){ if(onCancel) onCancel(); return; }
+  openConfirm("Delete Task", `Move "${t.name}" to the bin?`, () => {
+    const cur = tasks.find(x=>x.id===id); if(!cur) return;
+    cur.deletedAt=Date.now(); deleted.unshift(cur);
+    tasks=tasks.filter(x=>x.id!==id);
+    if(activeId===id) stopTimerLocalUI();
+    save(); render(); toast('Moved to Bin.');
+  }, onCancel);
+}
 window.restoreComp = function(id){ const t=completed.find(x=>x.id===id); if(!t)return; delete t.completedAt; delete t.wasOverdue; delete t.actualSecs; delete t.plannedSecs; tasks.push(t); completed=completed.filter(x=>x.id!==id); save(); render(); renderFolderC(); }
-window.compToBin = function(id){ const t=completed.find(x=>x.id===id); if(!t)return; t.deletedAt=Date.now(); deleted.unshift(t); completed=completed.filter(x=>x.id!==id); save(); render(); renderFolderC(); }
+window.compToBin = function(id){
+  const t=completed.find(x=>x.id===id); if(!t)return;
+  openConfirm("Move to Bin", `Move "${t.name}" to the bin?`, () => {
+    const cur=completed.find(x=>x.id===id); if(!cur)return;
+    cur.deletedAt=Date.now(); deleted.unshift(cur);
+    completed=completed.filter(x=>x.id!==id);
+    save(); render(); renderFolderC(); toast('Moved to Bin.');
+  });
+}
 window.restoreDel = function(id){ const t=deleted.find(x=>x.id===id); if(!t)return; delete t.deletedAt; delete t.completedAt; delete t.wasOverdue; delete t.actualSecs; delete t.plannedSecs; tasks.push(t); deleted=deleted.filter(x=>x.id!==id); save(); renderFolderC(); render(); }
 window.restoreTmpl = function(id) {
   const tm = deleted.find(x => x.id === id); if(!tm) return;
@@ -1919,8 +2324,13 @@ window.restoreTmpl = function(id) {
   deleted = deleted.filter(x => x.id !== id);
   save(); renderFolderC(); render(); renderTmplList(); toast('Template restored.');
 }
-window.permDel = function(id){ deleted=deleted.filter(x=>x.id!==id); save(); renderFolderC(); render(); }
-window.addTime = function(s){ secsLeft+=s; totalSecs+=s; updRing(); save(); if(!paused) { clearInterval(ticker); tick(); } }
+window.permDel = function(id){
+  const t = deleted.find(x => x.id === id); if(!t) return;
+  openConfirm("Delete Permanently", `Permanently delete "${t.name}"?`, () => {
+    deleted=deleted.filter(x=>x.id!==id);
+    save(); renderFolderC(); render(); toast('Permanently deleted.');
+  });
+}
 
 // ===== EDIT ACTIVE TASK =====
 window.editActiveTask = function(){
@@ -1929,6 +2339,33 @@ window.editActiveTask = function(){
   if(!paused){ paused = true; clearInterval(ticker); syncPlayPauseUI(); save(); }
   window.openEditTask(activeId);
 };
+
+// ===== PRIORITY POPUP =====
+const PRIO_LABELS = { critical: 'Critical', high: 'High', medium: 'Medium', low: 'Low' };
+const PRIO_CLASSES = { critical: 'sc', high: 'sh', medium: 'sm', low: 'sl' };
+
+window.togglePrioPop = function(e) {
+  if (e) e.stopPropagation();
+  document.getElementById('prioPop').classList.toggle('open');
+};
+function closePrioPop() {
+  const pop = document.getElementById('prioPop');
+  if (pop) pop.classList.remove('open');
+}
+window.selectPrio = function(pVal) {
+  selPrio = pVal;
+  updPrioUI();
+  closePrioPop();
+};
+function updPrioUI() {
+  const trig = document.getElementById('prioTrigger');
+  const lbl = document.getElementById('prioLbl');
+  if (trig) trig.className = 'prio-btn ' + (PRIO_CLASSES[selPrio] || 'sm');
+  if (lbl) lbl.textContent = PRIO_LABELS[selPrio] || 'Medium';
+  document.querySelectorAll('.prio-opt').forEach(o => {
+    o.classList.toggle('active', o.dataset.p === selPrio);
+  });
+}
 
 // ===== TASK MODAL =====
 let taskContext = 'queue';
@@ -1950,7 +2387,7 @@ function setDescVisibility(hasContent){
 
 window.openAddTask = function() {
   taskContext = 'queue';
-  editId = null; selPrio = 'medium'; editSubtasks = [];
+  editId = null; selPrio = 'medium'; editSubtasks = []; openSubNotes.clear();
   document.getElementById('tname').value = '';
   document.getElementById('tdesc').value = '';
   setDescVisibility(false);
@@ -1960,6 +2397,7 @@ window.openAddTask = function() {
   document.getElementById('subtaskSection').style.display = 'block';
   renderSubtaskRows();
   updPrioUI();
+  closePrioPop();
   document.getElementById('taskM').style.zIndex = '10000';
   document.getElementById('taskM').classList.add('open');
   setTimeout(()=>document.getElementById('tname').focus(),350);
@@ -1970,6 +2408,8 @@ window.openEditTask = function(id){
   const t = tasks.find(x=>x.id===id); if(!t)return;
   editId = id; selPrio = t.priority;
   editSubtasks = t.subtasks ? JSON.parse(JSON.stringify(t.subtasks)) : [];
+  openSubNotes.clear();
+  editSubtasks.forEach(s => { if (s.desc && s.desc.trim()) openSubNotes.add(s.id); });
   document.getElementById('tname').value = t.name;
   document.getElementById('tdesc').value = t.desc||'';
   setDescVisibility(!!(t.desc||''));
@@ -1979,11 +2419,13 @@ window.openEditTask = function(id){
   document.getElementById('subtaskSection').style.display = 'block';
   renderSubtaskRows();
   updPrioUI();
+  closePrioPop();
   document.getElementById('taskM').style.zIndex = '10000';
   document.getElementById('taskM').classList.add('open');
 }
 
 window.closeTaskM = function(){
+  closePrioPop();
   document.getElementById('taskM').classList.remove('open');
   if(_editWasRunning){
     _editWasRunning = false;
@@ -1994,21 +2436,48 @@ window.closeTaskM = function(){
   }
 }
 
-window.setPresetTask = function(m) { document.getElementById('tmins').value = m; document.getElementById('tsecs').value = 0; updateSubAlloc(); }
-
 // ===== SUBTASK EDITOR =====
+function autoResize(el) {
+  if (!el) return;
+  el.style.height = 'auto';
+  el.style.height = el.scrollHeight + 'px';
+}
+window.autoResize = autoResize;
+
 window.addSubtaskRow = function(){
-  editSubtasks.push({ id: uid(), name: '', mins: 0, secs: 0 });
+  editSubtasks.push({ id: uid(), name: '', desc: '', mins: 0, secs: 0 });
   renderSubtaskRows();
   const names = document.querySelectorAll('#subtaskList .sub-name');
   if(names.length) names[names.length - 1].focus();
 };
 
-window.removeSubtask = function(i){ editSubtasks.splice(i, 1); renderSubtaskRows(); };
+window.toggleSubNote = function(i) {
+  const s = editSubtasks[i];
+  if (!s) return;
+  if (openSubNotes.has(s.id)) openSubNotes.delete(s.id);
+  else openSubNotes.add(s.id);
+  renderSubtaskRows();
+  if (openSubNotes.has(s.id)) {
+    const descEl = document.querySelector(`.sub-desc-in[data-si="${i}"]`);
+    if (descEl) descEl.focus();
+  }
+};
+
+window.removeSubtask = function(i){
+  const s = editSubtasks[i];
+  if (!s) return;
+  const label = s.name && s.name.trim() ? `"${s.name.trim()}"` : `Subtask ${i + 1}`;
+  openConfirm("Delete Subtask", `Remove ${label}?`, () => {
+    openSubNotes.delete(s.id);
+    editSubtasks.splice(i, 1);
+    renderSubtaskRows();
+  });
+};
 
 window.updateSubtask = function(i, field, val){
   if(!editSubtasks[i]) return;
   if(field === 'name') editSubtasks[i].name = val;
+  else if(field === 'desc') editSubtasks[i].desc = val;
   else if(field === 'mins') editSubtasks[i].mins = Math.max(0, Math.min(999, parseInt(val, 10) || 0));
   else if(field === 'secs') editSubtasks[i].secs = Math.max(0, Math.min(59, parseInt(val, 10) || 0));
   updateSubAlloc();
@@ -2038,20 +2507,30 @@ function renderSubtaskRows(){
   if(!el) return;
   el.innerHTML = '';
   editSubtasks.forEach((s, i) => {
+    const showNote = openSubNotes.has(s.id);
     const row = document.createElement('div');
     row.className = 'sub-row';
     row.innerHTML = `
-      <span class="sub-idx">${i + 1}</span>
-      <input class="sub-name" type="text" placeholder="Subtask name" maxlength="60" value="${esc(s.name)}" oninput="updateSubtask(${i},'name',this.value)">
-      <div class="sub-time">
-        <input class="sub-num" type="number" min="0" max="999" placeholder="00" value="${s.mins || ''}" oninput="updateSubtask(${i},'mins',this.value)">
-        <span class="sub-unit">m</span>
-        <input class="sub-num" type="number" min="0" max="59" placeholder="00" value="${s.secs || ''}" oninput="updateSubtask(${i},'secs',this.value)">
-        <span class="sub-unit">s</span>
+      <div class="sub-top">
+        <span class="sub-idx">${i + 1}</span>
+        <textarea class="sub-name" rows="1" placeholder="Subtask" oninput="updateSubtask(${i},'name',this.value);autoResize(this);">${esc(s.name || '')}</textarea>
+        <div class="sub-time">
+          <input class="sub-num" type="number" min="0" max="999" placeholder="00" value="${s.mins || ''}" oninput="updateSubtask(${i},'mins',this.value)">
+          <span class="sub-unit">m</span>
+          <input class="sub-num" type="number" min="0" max="59" placeholder="00" value="${s.secs || ''}" oninput="updateSubtask(${i},'secs',this.value)">
+          <span class="sub-unit">s</span>
+        </div>
+        <button type="button" class="sub-note-btn ${showNote ? 'on' : ''}" title="Details" onclick="toggleSubNote(${i})">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="14" y2="18"/></svg>
+        </button>
+        <button type="button" class="sub-del" title="Remove subtask" onclick="removeSubtask(${i})">×</button>
       </div>
-      <button type="button" class="sub-del" title="Remove subtask" onclick="removeSubtask(${i})">×</button>
+      ${showNote ? `<textarea class="sub-desc-in" data-si="${i}" rows="1" placeholder="Details" oninput="updateSubtask(${i},'desc',this.value);autoResize(this);">${esc(s.desc || '')}</textarea>` : ''}
     `;
     el.appendChild(row);
+    autoResize(row.querySelector('.sub-name'));
+    const descEl = row.querySelector('.sub-desc-in');
+    if (descEl) autoResize(descEl);
   });
 
   const countEl = document.getElementById('subCount');
@@ -2104,8 +2583,9 @@ function collectSubtasks(){
   editSubtasks.forEach(s => {
     if(!s.name || !s.name.trim()) return;
     const mins = s.mins||0, secs = s.secs||0;
-    if(mins === 0 && secs === 0) return;
-    out.push({ id: s.id || uid(), name: s.name.trim(), mins, secs });
+    const item = { id: s.id || uid(), name: s.name.trim(), desc: (s.desc || '').trim(), mins, secs };
+    if (typeof s.done === 'boolean') item.done = s.done;
+    out.push(item);
   });
   return out;
 }
@@ -2153,14 +2633,6 @@ window.saveTask = function(){
   save(); render(); window.closeTaskM();
 }
 
-document.querySelectorAll('.popt').forEach(b=>{b.onclick=()=>{selPrio=b.dataset.p;updPrioUI();};});
-function updPrioUI(){document.querySelectorAll('.popt').forEach(b=>{b.className='popt';if(b.dataset.p===selPrio)b.classList.add({'critical':'sc','high':'sh','medium':'sm','low':'sl'}[selPrio]);});}
-
-// ===== CUSTOM TIME =====
-window.openCustomTime = function(){document.getElementById('emins').value='';document.getElementById('esecs').value='';document.getElementById('custM').classList.add('open');}
-window.closeCust = function(){document.getElementById('custM').classList.remove('open');}
-window.addCustTime = function(){ const m=parseInt(document.getElementById('emins').value)||0, s=parseInt(document.getElementById('esecs').value)||0; if(!m&&!s)return; window.addTime(m*60+s); window.closeCust(); }
-
 // ===== TEMPLATES =====
 let activeTmplId = null;
 let activeTmplTasks = [];
@@ -2188,10 +2660,23 @@ function renderTmplList(){
 }
 window.openSaveTmpl = function(){ if(!tasks.length){ toast("Queue is empty."); return; } document.getElementById('tmplN').value=''; document.getElementById('saveTM').classList.add('open'); }
 window.closeSaveTmpl = function(){document.getElementById('saveTM').classList.remove('open');}
-window.doSaveTmpl = function(){ const n=document.getElementById('tmplN').value.trim(); if(!n)return; templates.push({id:uid(),name:n,tasks:tasks.map(t=>({name:t.name,desc:t.desc||'',mins:t.mins,secs:t.secs,priority:t.priority}))}); save(); window.closeSaveTmpl(); render(); renderTmplList(); }
+window.doSaveTmpl = function(){
+  const n=document.getElementById('tmplN').value.trim(); if(!n)return;
+  templates.push({
+    id:uid(), name:n,
+    tasks:tasks.map(t=>({
+      name:t.name, desc:t.desc||'', mins:t.mins, secs:t.secs, priority:t.priority,
+      subtasks: (t.subtasks || []).map(s => ({ id: uid(), name: s.name, desc: s.desc || '', mins: s.mins || 0, secs: s.secs || 0 }))
+    }))
+  });
+  save(); window.closeSaveTmpl(); render(); renderTmplList();
+}
+function cloneTmplSubtasks(subs) {
+  return (subs || []).map(s => ({ id: uid(), name: s.name, desc: s.desc || '', mins: s.mins || 0, secs: s.secs || 0 }));
+}
 window.loadTmpl = function(id){
   const tm=templates.find(t=>t.id===id); if(!tm)return;
-  tm.tasks.forEach(t=>tasks.push({ id:uid(), name:t.name, desc:t.desc||'', mins:t.mins, secs:t.secs, priority:t.priority, createdAt:Date.now(), tmplId: tm.id, tmplName: tm.name }));
+  tm.tasks.forEach(t=>tasks.push({ id:uid(), name:t.name, desc:t.desc||'', mins:t.mins, secs:t.secs, priority:t.priority, subtasks: cloneTmplSubtasks(t.subtasks), createdAt:Date.now(), tmplId: tm.id, tmplName: tm.name }));
   save(); window.closeTmplLib(); render();
   toast(`"${tm.name}" added.`);
 }
@@ -2236,6 +2721,7 @@ window.openTmplTaskAdd = function() {
   document.getElementById('taskMT').textContent = 'New Template Task';
   document.getElementById('subtaskSection').style.display = 'none';
   updPrioUI();
+  closePrioPop();
   document.getElementById('taskM').style.zIndex = '10010';
   document.getElementById('taskM').classList.add('open');
   setTimeout(()=>document.getElementById('tname').focus(),350);
@@ -2252,10 +2738,17 @@ window.openTmplTaskEdit = function(idx) {
   document.getElementById('taskMT').textContent = 'Edit Template Task';
   document.getElementById('subtaskSection').style.display = 'none';
   updPrioUI();
+  closePrioPop();
   document.getElementById('taskM').style.zIndex = '10010';
   document.getElementById('taskM').classList.add('open');
 }
-window.deleteTmplTask = function(idx) { activeTmplTasks.splice(idx, 1); renderTmplEditList(); }
+window.deleteTmplTask = function(idx) {
+  const t = activeTmplTasks[idx]; if (!t) return;
+  openConfirm("Delete Task", `Remove "${t.name}" from this template?`, () => {
+    activeTmplTasks.splice(idx, 1);
+    renderTmplEditList();
+  });
+}
 window.moveTmplTask = function(idx, dir) {
   if(idx + dir < 0 || idx + dir >= activeTmplTasks.length) return;
   const temp = activeTmplTasks[idx];
@@ -2350,7 +2843,7 @@ function renderFabTmplList(){
 window.insertFabTmpl = function(id){
   const tm = templates.find(t => t.id === id);
   if (!tm) return;
-  tm.tasks.forEach(t => tasks.push({ id: uid(), name: t.name, desc: t.desc || '', mins: t.mins, secs: t.secs, priority: t.priority, createdAt: Date.now(), tmplId: tm.id, tmplName: tm.name }));
+  tm.tasks.forEach(t => tasks.push({ id: uid(), name: t.name, desc: t.desc || '', mins: t.mins, secs: t.secs, priority: t.priority, subtasks: cloneTmplSubtasks(t.subtasks), createdAt: Date.now(), tmplId: tm.id, tmplName: tm.name }));
   save(); render(); closeFabTmpl();
   toast(`"${tm.name}" added.`);
 };
